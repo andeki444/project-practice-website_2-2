@@ -1,0 +1,200 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0f0f0f;
+    color: #f5e6c8;
+
+    font-family: Georgia, serif;
+
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+    position: relative;
+}
+
+.background-glow {
+    position: absolute;
+
+    width: 700px;
+    height: 700px;
+
+    background: radial-gradient(
+        rgba(201, 166, 107, 0.18),
+        transparent 70%
+    );
+
+    animation: pulse 6s infinite ease-in-out;
+}
+
+.reader-container {
+    width: 100%;
+    max-width: 900px;
+
+    padding: 20px;
+
+    position: relative;
+    z-index: 2;
+}
+
+.title {
+    text-align: center;
+
+    font-size: 56px;
+
+    margin-bottom: 35px;
+
+    color: #d8b67c;
+
+    letter-spacing: 2px;
+}
+
+.book {
+    background: rgba(25, 25, 25, 0.95);
+
+    border: 1px solid rgba(216, 182, 124, 0.35);
+
+    border-radius: 22px;
+
+    padding: 40px;
+
+    backdrop-filter: blur(10px);
+
+    box-shadow:
+        0 0 40px rgba(216, 182, 124, 0.12),
+        0 0 120px rgba(0, 0, 0, 0.5);
+}
+
+.book-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 30px;
+}
+
+.book-header h2 {
+    color: #d8b67c;
+}
+
+#page-counter {
+    color: #aaa;
+}
+
+.page {
+    min-height: 320px;
+
+    padding: 25px;
+
+    border-radius: 14px;
+
+    background: rgba(255,255,255,0.02);
+
+    border: 1px solid rgba(255,255,255,0.05);
+
+    animation: fadeIn 0.5s ease;
+}
+
+#page-text {
+    font-size: 22px;
+    line-height: 1.9;
+    color: #f2eadb;
+}
+
+.controls {
+    margin-top: 35px;
+
+    display: flex;
+    justify-content: space-between;
+}
+
+button {
+    background: #d8b67c;
+    color: #111;
+
+    border: none;
+
+    padding: 14px 26px;
+
+    border-radius: 12px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 0 20px rgba(216, 182, 124, 0.4);
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .title {
+        font-size: 38px;
+    }
+
+    .book {
+        padding: 25px;
+    }
+
+    #page-text {
+        font-size: 18px;
+    }
+
+    .controls {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
